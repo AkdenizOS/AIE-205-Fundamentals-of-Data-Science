@@ -1,0 +1,91 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Hafta 1 · Ch. 1 · <a href="https://github.com/AkdenizOS/AIE-205-Fundamentals-of-Data-Science/blob/main/resources/2026-2027-fall/AIE205-2026-2027-Ch01-Introduction.pdf" target="_blank" rel="noopener noreferrer">Hoca slaytı (PDF) ↗</a></span>
+  </div>
+  <h1>Big Data ve Data Science nedir?</h1>
+  <p class="lead">Büyük veri neden sadece gigabyte meselesi değildir, 3V modeli, dört veri yapısı türü ve Data Science ile Business Intelligence farkı.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="tahmin" data-min="4">
+  <h2>Önce düşün: 500 GB CSV mi, saniyede 50 bin sensör olayı mı?</h2>
+  <p>İki şirket düşün. İlkinde geçen 10 yılın satış kayıtları tek bir 500 GB tabloda duruyor ve haftada bir rapor alınıyor. İkincisinde bir şehrin trafik kameralarından saniyede 50 bin kare akıyor ve 2 saniye içinde kaza tespiti yapılması gerekiyor.</p>
+  <div class="box box--intuition"><span class="box__label">Sezgi</span>
+    <p>"Büyük veri (Big Data)" yalnızca dosya boyutunun büyük olması değildir. Tek bir makinenin belleğine sığmayan hacim kadar, verinin <strong>akış hızı</strong> ve <strong>biçim çeşitliliği</strong> de klasik araçları kırar.</p>
+  </div>
+  <div class="quiz" id="aie205-w1-q1">
+    <p class="quiz__q">Yukarıdaki trafik kamerası senaryosunda klasik bir ilişkisel veritabanını asıl zorlayan boyutlar hangileridir?</p>
+    <button class="quiz__opt">Yalnızca Volume (hacim)<span class="why">Hacim artar ama asıl darboğaz 2 saniyelik gerçek zamanlı akış (Velocity) ve görüntü/video gibi yapısal olmayan biçimdir (Variety).</span></button>
+    <button class="quiz__opt" data-correct>Velocity (hız) ve Variety (çeşitlilik) birlikte<span class="why">Saniyede 50 bin kare yüksek akış hızı (Velocity), görüntü verisi ise yapısal olmayan biçim (Variety) demektir.</span></button>
+    <button class="quiz__opt">Hiçbiri; SQL her iki durumu da aynı maliyette çözer<span class="why">Klasik satır/sütun tabloları ve toplu (batch) sorgular ham video akışı ve gerçek zamanlı gecikme kısıtı için tasarlanmamıştır.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="three-vs" data-min="5">
+  <h2>Gartner tanımı ve 3V modeli</h2>
+  <p>Gartner'ın klasik tanımı Big Data'yı üç eksende özetler:</p>
+  <div class="box box--rule"><span class="box__label">Kural · 3V</span>
+    <ul>
+      <li><strong>Volume (Hacim):</strong> Veri miktarı tek makinenin RAM/disk sınırını aşar; dağıtık depolama ve işleme gerekir.</li>
+      <li><strong>Velocity (Hız):</strong> Verinin üretim ve işlenme hızı yüksektir (stream processing, düşük gecikme).</li>
+      <li><strong>Variety (Çeşitlilik):</strong> Veri tek bir düzenli tabloda değil; metin, görsel, JSON log, graf ve sensör karışımından oluşur.</li>
+    </ul>
+  </div>
+  <p>Sonraki yıllarda bunlara sıkça <strong>Veracity</strong> (veri doğruluğu/gürültü) ve <strong>Value</strong> (iş değeri) de eklenir; ama mühendislik mimarisini ilk belirleyen çekirdek üçlü Volume, Velocity ve Variety'dir.</p>
+</section>
+
+<section class="lsec" id="data-structures" data-min="5">
+  <h2>Dört veri yapısı türü</h2>
+  <p>Aynı boyuttaki iki veriden biri 10 dakikada işlenirken diğeri haftalar alabilir; fark çoğu zaman verinin <strong>yapısından</strong> gelir.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Tür</th><th>Özellik</th><th>Örnek</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Structured (Yapısal)</strong></td><td>Sabit şema, satır ve sütunlar</td><td>SQL tabloları, temiz CSV</td></tr>
+      <tr><td><strong>Semi-structured (Yarı yapısal)</strong></td><td>Sabit tablo yok ama etiket/anahtar var</td><td>JSON, XML, HTML, sunucu logları</td></tr>
+      <tr><td><strong>Quasi-structured</strong></td><td>Düzensiz ama araçlarla ayrıştırılabilir kalıp</td><td>Clickstream / URL tıklama akışları</td></tr>
+      <tr><td><strong>Unstructured (Yapısal olmayan)</strong></td><td>İçsel veri modeli yok, ham medya</td><td>Serbest metin, fotoğraf, ses, video</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box box--trap"><span class="box__label">Tuzak</span>
+    <p>JSON dosyalarını "unstructured" sanmak sık yapılan bir hatadır. JSON sabit tablo şemasına uymaz ama anahtar–değer etiketleri taşıdığı için <strong>semi-structured</strong> sınıfındadır.</p>
+  </div>
+</section>
+
+<section class="lsec" id="ds-vs-bi" data-min="5">
+  <h2>Data Science vs. Business Intelligence (BI)</h2>
+  <p>İkisi de veriden karar üretir ama sordukları soru ve kullandıkları yöntem farklıdır.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Boyut</th><th>Business Intelligence (BI)</th><th>Data Science (DS)</th></tr></thead>
+    <tbody>
+      <tr><td>Ana soru</td><td>"Ne oldu? Geçen çeyrek kaç ürün satıldı?"</td><td>"Neden oldu? Gelecek ay hangi müşteri ayrılacak?"</td></tr>
+      <tr><td>Zaman yönü</td><td>Geçmişe dönük (descriptive)</td><td>Geleceğe dönük (predictive / prescriptive)</td></tr>
+      <tr><td>Veri türü</td><td>Çoğunlukla temiz, yapısal veri ambarı</td><td>Yapısal + metin, log, görüntü, ham veri</td></tr>
+      <tr><td>Araçlar</td><td>SQL, dashboard, OLAP raporları</td><td>İstatistik, makine öğrenmesi, Python/R, dağıtık sistemler</td></tr>
+    </tbody>
+  </table></div>
+  <div class="quiz" id="aie205-w1-q2">
+    <p class="quiz__q">Bir e-ticaret ekibi "Son 6 ayda şehir bazında iade oranı kaçtı?" sorusunu yanıtlıyor. Bu çalışma hangisine daha yakındır?</p>
+    <button class="quiz__opt" data-correct>Business Intelligence (BI)<span class="why">Geçmişe dönük, bilinen metriklerin yapısal tablo üzerinden raporlanması klasik BI işidir.</span></button>
+    <button class="quiz__opt">Unsupervised clustering<span class="why">Burada gizli grup keşfi değil, mevcut şehir etiketine göre toplama (aggregation) yapılıyor.</span></button>
+    <button class="quiz__opt">Deep learning tabanlı öngörü<span class="why">Gelecek tahmini yok; geçmiş gerçekleşen oran hesaplanıyor.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="skillset" data-min="4">
+  <h2>Veri bilimcinin üç ayağı ve gerçekçi sınırlar</h2>
+  <p>Herbold'un tanımına göre Data Science üç alanın kesişimindedir: <strong>Bilgisayar Bilimleri / Yazılım</strong> (veri hattı, algoritmalar), <strong>Matematik &amp; İstatistik</strong> (olasılık, çıkarım, optimizasyon) ve <strong>Alan Bilgisi (Domain Knowledge)</strong> (problemi doğru kurmak ve sonucu yorumlamak).</p>
+  <div class="box box--example"><span class="box__label">Örnek · Domain Knowledge</span>
+    <p>Hastane verisinde "taburcu saati" sütunuyla yüksek doğrulukta ölüm tahmini yapan bir model kağıt üstünde harika görünür ama işe yaramaz: taburcu saati ancak sonuç gerçekleştikten sonra bilinir (data leakage). Bunu fark ettiren şey algoritmadan önce alan bilgisidir.</p>
+  </div>
+  <div class="quiz" id="aie205-w1-q3">
+    <p class="quiz__q">Bir veri bilimci modeli %98 doğrulukla eğitti ama seçilen özelliklerden biri gerçek hayatta tahmin anında mevcut değil. Eksik kalan temel yetkinlik hangisidir?</p>
+    <button class="quiz__opt">Daha derin bir sinir ağı seçmek<span class="why">Daha karmaşık model veri sızıntısını çözmez, aksine sızıntıyı daha hızlı ezberler.</span></button>
+    <button class="quiz__opt" data-correct>Alan bilgisi ve problem çerçeveleme (Domain knowledge)<span class="why">Hangi bilginin karar anında mevcut olduğunu bilmek alan bilgisi ve süreç anlayışına dayanır.</span></button>
+    <button class="quiz__opt">Daha büyük GPU kümesi kullanmak<span class="why">Donanım hızı hatalı özellik tasarımını düzeltmez.</span></button>
+  </div>
+</section>
+
+</article>
+

@@ -1,6 +1,11 @@
-# Exams
+# AIE 205 — Sınav Arşivi ve Soru Bankası
 
-The midterm is 30% of the grade and the final is 50%.
+Etkileşimli görünüm: [akdenizos.org/lec/aie-205/?sorular](https://akdenizos.org/lec/aie-205/?sorular)
 
-Name past papers `<year>-<type>.pdf`, for example `2026-midterm.pdf`. Add
-`-solutions` for an answer key: `2026-midterm-solutions.pdf`.
+## Soru Bankası Özeti
+
+Toplam **12** soru (12 çoktan seçmeli, 0 klasik/görselli). Tüm sorular tek kaynak olan [`questions.json`](questions.json) dosyasındadır.
+
+| Grup | Soru | Açıklama |
+|---|---:|---|
+| [Alıştırma soruları (Hafta 1–6)](https://akdenizos.org/lec/aie-205/?sorular#alistirma) | 12 | Herbold (2020) ve Fall 2026 AIE 205 slaytlarından üretilmiş kavram kontrol soruları |

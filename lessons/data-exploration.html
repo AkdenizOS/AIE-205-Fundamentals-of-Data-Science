@@ -1,0 +1,56 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Hafta 3 · Ch. 3 · <a href="https://github.com/AkdenizOS/AIE-205-Fundamentals-of-Data-Science/blob/main/resources/2026-2027-fall/AIE205-2026-2027-Ch03-Data-Exploration.pdf" target="_blank" rel="noopener noreferrer">Hoca slaytı (PDF) ↗</a></span>
+  </div>
+  <h1>Veri keşfi (Data Exploration & EDA)</h1>
+  <p class="lead">Özet istatistikler (merkez, yayılım, çarpıklık), tek sayının sakladıkları, görselleştirme türleri ve grafiklerin nasıl yanılttığı.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="ozet-istatistik" data-min="5">
+  <h2>Tek bir sayı neyi gösterir, neyi saklar?</h2>
+  <p>5 çalışanın maaşı $[30, 32, 34, 36, 38]$ bin TL olsun. Ortalama (mean) $= 34$, medyan (median) $= 34$. Şimdi 5. kişi yerine CEO geldi ve maaşlar $[30, 32, 34, 36, 400]$ oldu.</p>
+  <p>Yeni ortalama $ar{x} = rac{532}{5} = 106.4$ bin TL'ye fırlar; oysa çalışanların 4'ü hâlâ 36 binin altındadır. Medyan ise hâlâ $34$ bin TL'dir!</p>
+  <div class="box box--rule"><span class="box__label">Kural · Dayanıklı (Robust) vs. Duyarlı Ölçüler</span>
+    <ul>
+      <li><strong>Mean ($ar{x}$) ve Standart Sapma ($s$):</strong> Aşırı uç değerlere (outlier) ve çarpıklığa (skew) çok duyarlıdır.</li>
+      <li><strong>Median ve IQR ($Q_3 - Q_1$):</strong> Sıra istatistikleridir; tek bir uç değer medyanı ve IQR'ı bozmaz.</li>
+    </ul>
+  </div>
+  <div class="box box--example"><span class="box__label">Örnek · Anscombe's Quartet / Datasaurus</span>
+    <p>Tamamen aynı ortalamaya, aynı varyansa ve aynı korelasyona ($r = 0.816$) sahip 4 veri seti çizildiğinde biri doğrusal, biri parabol, biri tek uç değerli, biri dikey çizgi çıkabilir. Bu yüzden <strong>modelden önce mutlaka çiz</strong>.</p>
+  </div>
+  <div class="quiz" id="aie205-w3-q1">
+    <p class="quiz__q">Sağa çok çarpık (right-skewed) ev fiyatları verisinde tipik ev fiyatını ve yayılımı özetlemek için hangi çift en güvenilirdir?</p>
+    <button class="quiz__opt">Mean ve Range (max − min)<span class="why">Hem mean hem range tek bir lüks malikâneden aşırı etkilenir.</span></button>
+    <button class="quiz__opt" data-correct>Median ve IQR (Q3 − Q1)<span class="why">Sıra tabanlı ölçüler çarpık dağılımlarda ve uç değer varlığında merkez ile yayılımı bozmadan gösterir.</span></button>
+    <button class="quiz__opt">Yalnızca Mod<span class="why">Sürekli fiyat verisinde mod tek başına yayılım veya merkez bilgisi vermez.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="gorsellestirme" data-min="6">
+  <h2>Hangi veri için hangi grafik?</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Boyut sayısı</th><th>Grafik</th><th>Ne zaman seçilir?</th></tr></thead>
+    <tbody>
+      <tr><td>1 sayısal özellik</td><td>Histogram / ECDF / Boxplot / Violin</td><td>Dağılım şekli, çok tepelilik (violin), uç değerler (boxplot), bin seçimine bağımlı olmayan kümülatif bakış (ECDF)</td></tr>
+      <tr><td>2 sayısal özellik</td><td>Scatter plot / Hexbin</td><td>İlişki ve küme görme; nokta sayısı yüz binleri aşarsa üst üste binmeyi çözmek için <strong>hexbin</strong></td></tr>
+      <tr><td>Çok özellik</td><td>Scatter matrix / Correlation heatmap / Parallel coordinates</td><td>Çiftler arası ilişki ve korelasyon yapısını tek bakışta tarama</td></tr>
+      <tr><td>Zaman bağımlı</td><td>Line chart (Time series)</td><td>Trend, mevsimsellik ve ani sıçramalar</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box box--trap"><span class="box__label">Tuzak · Grafikler nasıl yalan söyler?</span>
+    <p>Çubuk grafikte (bar chart) y-eksenini 0'dan başlatmamak küçük farkları dev gibi gösterir. Ayrıca gökkuşağı (rainbow/jet) renk paletleri insan gözünde yapay sınırlar yaratır ve renk körlüğünde okunmaz; yerine <strong>viridis</strong> gibi algısal olarak düzgün (perceptually uniform) paletler kullanılır.</p>
+  </div>
+  <div class="quiz" id="aie205-w3-q2">
+    <p class="quiz__q">500.000 satırlık iki sayısal değişkeni scatter plot ile çizdiğinde ekran kapkara tek bir leke oluyor (overplotting). İlk çözümün ne olmalı?</p>
+    <button class="quiz__opt">Pasta grafik (pie chart) çizmek<span class="why">Pasta grafik iki sürekli değişkenin ilişkisini göstermez.</span></button>
+    <button class="quiz__opt" data-correct>Hexbin (2B yoğunluk) grafiği veya şeffaflık (alpha) + örnekleme kullanmak<span class="why">Hexbin aynı bölgeye düşen nokta yoğunluğunu renkle kodlayarak overplotting'i ortadan kaldırır.</span></button>
+    <button class="quiz__opt">Y-eksenini kırpmak<span class="why">Ekseni kırpmak yoğunluk üst üste binmesini çözmez, ölçeği bozar.</span></button>
+  </div>
+</section>
+
+</article>
+

@@ -1,9 +1,9 @@
 # AIE 205 — Fundamentals of Data Science
 
-Akdeniz University, Faculty of Engineering, Artificial Intelligence and Data Engineering
-2nd year · Core course
+Akdeniz University, Faculty of Engineering, Artificial Intelligence and Data Engineering  
+2nd year · Core course · **Instructor:** Assoc. Prof. Dr. Taner Danışman
 
-**Instructor:** Assoc. Prof. Dr. Taner Danışman
+**Etkileşimli dersler & alıştırmalar:** [akdenizos.org/lec/aie-205/](https://akdenizos.org/lec/aie-205/)
 
 ## Grading
 
@@ -13,39 +13,26 @@ Akdeniz University, Faculty of Engineering, Artificial Intelligence and Data Eng
 | Assignments | 20% |
 | Final | 50% |
 
-## Course plan
+## Course Plan
 
-Each topic is roughly one week.
+| # | Topic | Interactive Lesson | Slides |
+|---|-------|--------------------|--------|
+| 1 | Big Data and Data Science | [akdenizos.org/lec/aie-205/?konu=big-data-and-data-science](https://akdenizos.org/lec/aie-205/?konu=big-data-and-data-science) | [PDF](resources/2026-2027-fall/AIE205-2026-2027-Ch01-Introduction.pdf) |
+| 2 | The Process of Data Science Projects | [akdenizos.org/lec/aie-205/?konu=data-science-process](https://akdenizos.org/lec/aie-205/?konu=data-science-process) | [PDF](resources/2026-2027-fall/AIE205-2026-2027-Ch02-Lifecycle.pdf) |
+| 3 | Data Exploration | [akdenizos.org/lec/aie-205/?konu=data-exploration](https://akdenizos.org/lec/aie-205/?konu=data-exploration) | [PDF](resources/2026-2027-fall/AIE205-2026-2027-Ch03-Data-Exploration.pdf) |
+| 4 | Overview of Data Analysis | [akdenizos.org/lec/aie-205/?konu=overview-of-data-analysis](https://akdenizos.org/lec/aie-205/?konu=overview-of-data-analysis) | [PDF](resources/2026-2027-fall/AIE205-2026-2027-Ch04-Data-Analysis-Overview-1.pdf) |
+| 5 | Association Rule Mining | [akdenizos.org/lec/aie-205/?konu=association-rule-mining](https://akdenizos.org/lec/aie-205/?konu=association-rule-mining) | [PDF](resources/2026-2027-fall/AIE205-2026-2027-Ch05-Association-Rules.pdf) |
+| 6 | Clustering | [akdenizos.org/lec/aie-205/?konu=clustering](https://akdenizos.org/lec/aie-205/?konu=clustering) | [PDF](resources/2026-2027-fall/AIE205-2026-2027-Ch06-Clustering-1.pdf) |
 
-| # | Topic | Note | Slides |
-|---|-------|------|--------|
-| 1 | Big Data and Data Science | [weeks/01](weeks/01-big-data-and-data-science.md) | [PDF](resources/2026-2027-fall/AIE205-2026-2027-Ch01-Introduction.pdf) |
-| 2 | The Process of Data Science Projects | [weeks/02](weeks/02-data-science-process.md) | [PDF](resources/2026-2027-fall/AIE205-2026-2027-Ch02-Lifecycle.pdf) |
-| 3 | Data Exploration | [weeks/03](weeks/03-data-exploration.md) | [PDF](resources/2026-2027-fall/AIE205-2026-2027-Ch03-Data-Exploration.pdf) |
-| 4 | Overview of Data Analysis | [weeks/04](weeks/04-overview-of-data-analysis.md) | [PDF](resources/2026-2027-fall/AIE205-2026-2027-Ch04-Data-Analysis-Overview-1.pdf) |
-| 5 | Association Rule Mining | [weeks/05](weeks/05-association-rule-mining.md) | [PDF](resources/2026-2027-fall/AIE205-2026-2027-Ch05-Association-Rules.pdf) |
-| 6 | Clustering | [weeks/06](weeks/06-clustering.md) | [PDF](resources/2026-2027-fall/AIE205-2026-2027-Ch06-Clustering-1.pdf) |
-| 7 | Classification | | |
-| 8 | Regression | | |
-| 9 | Time Series | | |
-| 10 | Text Mining | | |
-| 11 | Statistics | | |
-| 12 | Big Data Processing | | |
+## Layout (AkdenizOS Course Standard v2)
 
-## Textbooks
-
-- **Steffen Herbold, _Introduction to Data Science_ (2020)** — the main source; free to
-  read at [sherbold.github.io/intro-to-data-science](https://sherbold.github.io/intro-to-data-science).
-- **Kalita, Bhattacharyya & Roy, _Fundamentals of Data Science: Theory and Practice_
-  (2024)** — a more mathematical companion.
-
-## Layout
-
-```
+```text
 README.md        This page
-course-info.md   Course summary: grading, topics, sources
-weeks/           One note per week
-resources/       Lecture slides, grouped by term
-assignments/     Assignments, grouped by term
-exams/           Past papers
+course-info.md   Course summary: grading, topics, textbooks
+course.json      Manifest for akdenizos.org/lec/aie-205/
+search.json      Auto-generated search index
+lessons/         Interactive HTML lessons
+exams/           Question bank (questions.json), archive/, crops/
+assignments/     Assignments
+resources/       Lecture slides (Fall 2026-2027)
 ```

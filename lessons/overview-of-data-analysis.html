@@ -1,0 +1,62 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Hafta 4 · Ch. 4 · <a href="https://github.com/AkdenizOS/AIE-205-Fundamentals-of-Data-Science/blob/main/resources/2026-2027-fall/AIE205-2026-2027-Ch04-Data-Analysis-Overview-1.pdf" target="_blank" rel="noopener noreferrer">Hoca slaytı (PDF) ↗</a></span>
+  </div>
+  <h1>Veri analizine genel bakış</h1>
+  <p class="lead">No Free Lunch teoremi, altı analiz ailesi, ölçüm ölçekleri, train/validation/test ayrımı, overfitting, bias–variance ve data leakage.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="nfl" data-min="4">
+  <h2>Her problemde en iyi tek bir algoritma var mı?</h2>
+  <p><strong>No Free Lunch (NFL) Teoremi (Wolpert &amp; Macready, 1997):</strong> Bir algoritma belirli bir problem sınıfında ortalamada çok iyiyse, geri kalan tüm olası problemlerde ortalamada daha kötü olmak zorundadır.</p>
+  <div class="box box--intuition"><span class="box__label">Sezgi</span>
+    <p>Bu yüzden veri bilimi "tek bir sihirli model" öğrenmek değil, <strong>altı temel analiz ailesinden</strong> oluşan bir portföy kurup verinin yapısına uygun olanı seçmektir: Association Rules, Clustering, Classification, Regression, Time Series ve Text Mining.</p>
+  </div>
+</section>
+
+<section class="lsec" id="scales" data-min="5">
+  <h2>Ölçüm ölçekleri (Scales of Measurement) ve kodlama</h2>
+  <p>Özellik matrisi $X \in \mathbb{R}^{n 	imes d}$ kurulurken her sütunun ölçeğini bilmek zorundasın; yanlış kodlama modele sahte matematik ilişkiler öğretir.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Ölçek</th><th>İzinli işlemler</th><th>Örnek &amp; Doğru kodlama</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Nominal</strong></td><td>$=, 
+eq$ (sıra yok)</td><td>Şehir: Antalya, İzmir, Ankara → <strong>One-hot encoding</strong> (1, 2, 3 verirsen Ankara &gt; Antalya sanır!)</td></tr>
+      <tr><td><strong>Ordinal</strong></td><td>$=, &lt;, &gt;$ (sıra var, eşit aralık yok)</td><td>Beden: S &lt; M &lt; L → Sıralı tamsayı (farklar eşit değildir)</td></tr>
+      <tr><td><strong>Interval</strong></td><td>$+, -$ (keyfi sıfır)</td><td>Celsius sıcaklık ($20^\circ	ext{C}$, $10^\circ	ext{C}$'nin iki katı sıcak değildir)</td></tr>
+      <tr><td><strong>Ratio</strong></td><td>$+, -, 	imes, /$ (gerçek sıfır)</td><td>Ağırlık, gelir, mesafe ($0$ gerçekten yokluk demek)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="quiz" id="aie205-w4-q1">
+    <p class="quiz__q">"Renk" sütunundaki Kırmızı, Mavi, Yeşil değerlerini 1, 2, 3 diye kodlayıp doğrusal regresyona verirsen ne hata yaparsın?</p>
+    <button class="quiz__opt">Hiçbir hata olmaz, bilgisayar zaten sayılarla çalışır.<span class="why">Doğrusal model Yeşil'in Kırmızı'dan 3 kat büyük ve Mavi'nin ikisinin ortalaması olduğunu varsayar.</span></button>
+    <button class="quiz__opt" data-correct>Nominal bir değişkene sahte bir sıralama ve aralık ilişkisi dayatmış olursun.<span class="why">Sırasız kategoriler için one-hot encoding gerekir.</span></button>
+    <button class="quiz__opt">Yalnızca hesaplama süresi uzar.<span class="why">Sorun hız değil, matematiksel olarak anlamsız sıralama varsayımıdır.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="splits-leakage" data-min="6">
+  <h2>Train / Validation / Test, Overfitting ve Data Leakage</h2>
+  <p>Modelin gerçekten genelleme yapıp yapmadığını ölçmek için veriyi üçe böleriz: <strong>Training</strong> (parametreleri öğrenir), <strong>Validation</strong> (hiperparametre ve model seçimi — küçük veride $k$-fold cross-validation), <strong>Test</strong> (en sonda yalnızca bir kez açılan final karnesi).</p>
+  <div class="box box--rule"><span class="box__label">Kural · Bias–Variance Dengesi</span>
+    <ul>
+      <li><strong>Underfitting (Yüksek Bias):</strong> Model çok basit; hem eğitim hem doğrulama hatası yüksek.</li>
+      <li><strong>Overfitting (Yüksek Variance):</strong> Model eğitim verisindeki gürültüyü ezberler; eğitim hatası çok düşük, doğrulama hatası yüksektir.</li>
+    </ul>
+  </div>
+  <div class="box box--trap"><span class="box__label">Tuzak · Data Leakage (Veri Sızıntısı)</span>
+    <p>Normalizasyon (StandardScaler: ortalama ve standart sapma) veya eksik değer doldurma işlemini <strong>train/test ayrımından ÖNCE</strong> tüm veri üzerinde yaparsan, test setinin istatistiği eğitime sızar! Tüm ön-işleme istatistikleri <em>yalnızca training set üzerinde</em> fit edilir, sonra validation/test'e uygulanır.</p>
+  </div>
+  <div class="quiz" id="aie205-w4-q2">
+    <p class="quiz__q">Bir öğrenci tüm veri setinde <code>StandardScaler().fit_transform(X)</code> uygulayıp ardından <code>train_test_split</code> yaptı. Sorun nedir?</p>
+    <button class="quiz__opt">Ölçekleme yanlış formülle hesaplanır.<span class="why">Formül doğru ama hesaplandığı küme yanlış.</span></button>
+    <button class="quiz__opt" data-correct>Data leakage: test setinin ortalama ve varyansı eğitim aşamasına sızar.<span class="why">Scaler yalnızca eğitim katmanında (fit) öğrenilmeli, test setine sadece transform uygulanmalıdır.</span></button>
+    <button class="quiz__opt">Overfitting tamamen ortadan kalkar.<span class="why">Tam tersi, test skoru olduğundan iyimser görünür ve gerçek genelleme hatasını gizler.</span></button>
+  </div>
+</section>
+
+</article>
+

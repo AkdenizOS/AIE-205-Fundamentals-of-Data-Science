@@ -1,0 +1,276 @@
+{
+ "$schema": "https://raw.githubusercontent.com/AkdenizOS/.github/main/schemas/questions.schema.json",
+ "version": 2,
+ "groups": [
+  {
+   "id": "alistirma",
+   "title": "Alıştırma soruları (Hafta 1–6)",
+   "note": "Herbold (2020) ve Fall 2026 AIE 205 slaytlarından üretilmiş kavram kontrol soruları",
+   "exam": "practice",
+   "primary": true
+  }
+ ],
+ "topics": [
+  {
+   "id": "big-data-and-data-science",
+   "title": "1 · Big Data ve Data Science",
+   "lesson": "big-data-and-data-science"
+  },
+  {
+   "id": "data-science-process",
+   "title": "2 · Proje Yaşam Döngüsü",
+   "lesson": "data-science-process"
+  },
+  {
+   "id": "data-exploration",
+   "title": "3 · Veri Keşfi (EDA)",
+   "lesson": "data-exploration"
+  },
+  {
+   "id": "overview-of-data-analysis",
+   "title": "4 · Veri Analizine Genel Bakış",
+   "lesson": "overview-of-data-analysis"
+  },
+  {
+   "id": "association-rule-mining",
+   "title": "5 · Association Rule Mining",
+   "lesson": "association-rule-mining"
+  },
+  {
+   "id": "clustering",
+   "title": "6 · Kümeleme (Clustering)",
+   "lesson": "clustering"
+  }
+ ],
+ "papers": [],
+ "questions": [
+  {
+   "id": "aie205-p01",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "big-data-and-data-science"
+   ],
+   "lang": "tr",
+   "stem": "JSON formatındaki API yanıtları dört veri yapısı türünden hangisine girer?",
+   "options": [
+    "Structured (yapısal)",
+    "Semi-structured (yarı yapısal)",
+    "Unstructured (yapısal olmayan)",
+    "Ratio ölçeği"
+   ],
+   "answer": 1,
+   "why": "Sabit tablo şeması yoktur ama anahtar–değer etiketleri içerir; bu yüzden semi-structured sınıfındadır.",
+   "ref": "Alıştırma · AIE 205 Ch. 1 slaytları"
+  },
+  {
+   "id": "aie205-p02",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "big-data-and-data-science"
+   ],
+   "lang": "tr",
+   "stem": "Business Intelligence (BI) ile Data Science arasındaki temel fark hangisidir?",
+   "options": [
+    "BI yalnızca Python kullanır",
+    "BI geçmişe dönük raporlamaya odaklanırken Data Science öngörücü ve keşifsel modeller kurar",
+    "Data Science yapısal veri kullanmaz",
+    "BI yalnızca görüntü verisiyle çalışır"
+   ],
+   "answer": 1,
+   "why": "BI 'ne oldu?' sorusuna geçmiş veriden yanıt verir; Data Science 'neden oldu / ne olacak?' sorularına model kurar.",
+   "ref": "Alıştırma · AIE 205 Ch. 1 slaytları"
+  },
+  {
+   "id": "aie205-p03",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "data-science-process"
+   ],
+   "lang": "tr",
+   "stem": "CRISP-DM yaşam döngüsünde genelde proje süresinin en büyük payını alan aşama hangisidir?",
+   "options": [
+    "Data Preparation (Veri hazırlama)",
+    "Deployment",
+    "Sponsor sunumu",
+    "Algoritma adını seçme"
+   ],
+   "answer": 0,
+   "why": "Gerçek veride temizleme, birleştirme, eksik değer ve özellik mühendisliği en fazla zamanı alır.",
+   "ref": "Alıştırma · AIE 205 Ch. 2 slaytları"
+  },
+  {
+   "id": "aie205-p04",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "data-science-process"
+   ],
+   "lang": "tr",
+   "stem": "Bir veri setinin nasıl toplandığını, eksiklerini ve olası yanlılıklarını belgeleyen standart doküman hangisidir?",
+   "options": [
+    "Dockerfile",
+    "Datasheet for Datasets",
+    "Makefile",
+    "ER diyagramı"
+   ],
+   "answer": 1,
+   "why": "Datasheet for Datasets veri setinin kökenini, kapsamını, kısıtlarını ve bakım bilgisini şeffafça sunar.",
+   "ref": "Alıştırma · AIE 205 Ch. 2 slaytları"
+  },
+  {
+   "id": "aie205-p05",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "data-exploration"
+   ],
+   "lang": "tr",
+   "stem": "Anscombe's Quartet örneğinin veri keşfindeki ana dersi nedir?",
+   "options": [
+    "Korelasyon her zaman nedensellik gösterir",
+    "Aynı özet istatistiklere sahip veri setleri bambaşka görsel yapılara sahip olabilir; veriyi mutlaka çiz",
+    "Medyan her zaman ortalamadan büyüktür",
+    "Histogram yerine her zaman pasta grafik kullan"
+   ],
+   "answer": 1,
+   "why": "Dört veri setinin ortalama, varyans ve korelasyonu aynıdır ama grafikleri tamamen farklıdır.",
+   "ref": "Alıştırma · AIE 205 Ch. 3 slaytları"
+  },
+  {
+   "id": "aie205-p06",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "data-exploration"
+   ],
+   "lang": "tr",
+   "stem": "Bin genişliği seçimine bağlı olmadan tek bir sayısal değişkenin tam kümülatif dağılımını gösteren grafik hangisidir?",
+   "options": [
+    "ECDF (Empirical Cumulative Distribution Function)",
+    "Pie chart",
+    "Word cloud",
+    "Bar chart"
+   ],
+   "answer": 0,
+   "why": "Histogram bin sayısına duyarlıdır; ECDF her gözlemi doğrudan kümülatif oran olarak gösterir.",
+   "ref": "Alıştırma · AIE 205 Ch. 3 slaytları"
+  },
+  {
+   "id": "aie205-p07",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "overview-of-data-analysis"
+   ],
+   "lang": "tr",
+   "stem": "No Free Lunch teoremi pratikte ne anlama gelir?",
+   "options": [
+    "Açık kaynak yazılımlar ücretsizdir",
+    "Tüm problem sınıflarında evrensel olarak en iyi tek bir algoritma yoktur; veriye uygun yöntem seçilmelidir",
+    "Daha fazla veri her zaman overfitting yapar",
+    "Doğrusal modeller her zaman yeterlidir"
+   ],
+   "answer": 1,
+   "why": "Bir algoritmanın bir problem sınıfındaki üstünlüğü başka problemlerde dezavantajla dengelenir.",
+   "ref": "Alıştırma · AIE 205 Ch. 4 slaytları"
+  },
+  {
+   "id": "aie205-p08",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "overview-of-data-analysis"
+   ],
+   "lang": "tr",
+   "stem": "Celsius cinsinden sıcaklık hangi ölçüm ölçeğine girer?",
+   "options": [
+    "Nominal",
+    "Ordinal",
+    "Interval (aralık)",
+    "Ratio (oran)"
+   ],
+   "answer": 2,
+   "why": "Farklar anlamlıdır ama 0°C gerçek bir yokluk (mutlak sıfır) değildir; dolayısıyla oran almak (20°C, 10°C'nin iki katıdır demek) geçersizdir.",
+   "ref": "Alıştırma · AIE 205 Ch. 4 slaytları"
+  },
+  {
+   "id": "aie205-p09",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "association-rule-mining"
+   ],
+   "lang": "tr",
+   "stem": "Bir birliktelik kuralında lift(X ⇒ Y) = 0.75 çıkması ne gösterir?",
+   "options": [
+    "X ve Y güçlü biçimde pozitif ilişkilidir",
+    "X ve Y tamamen bağımsızdır",
+    "X alındığında Y'nin görülme olasılığı Y'nin genel oranından düşüktür (negatif birliktelik)",
+    "Support değeri 0.75'tir"
+   ],
+   "answer": 2,
+   "why": "Lift < 1 ise P(Y|X) < P(Y) demektir; yani X ve Y beklenenden daha az birlikte görülür.",
+   "ref": "Alıştırma · AIE 205 Ch. 5 slaytları"
+  },
+  {
+   "id": "aie205-p10",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "association-rule-mining"
+   ],
+   "lang": "tr",
+   "stem": "Apriori algoritması üstel arama uzayını hangi özellik sayesinde budar?",
+   "options": [
+    "Bir kümenin desteği hiçbir alt kümesinin desteğinden büyük olamaz (anti-monotonluk)",
+    "Confidence her zaman simetriktir",
+    "Lift her zaman 1'den büyüktür",
+    "Veriler sıralı olmak zorundadır"
+   ],
+   "answer": 0,
+   "why": "Alt küme min_support altında kalırsa onu içeren hiçbir üst küme sık olamaz ve aday olarak üretilmez.",
+   "ref": "Alıştırma · AIE 205 Ch. 5 slaytları"
+  },
+  {
+   "id": "aie205-p11",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "clustering"
+   ],
+   "lang": "tr",
+   "stem": "k-means algoritmasının her iterasyonda küçülttüğü hedef fonksiyon hangisidir?",
+   "options": [
+    "Silhouette skoru",
+    "Küme içi merkez uzaklıklarının kareleri toplamı (WCSS / SSE)",
+    "Lift değeri",
+    "Entropi artışı"
+   ],
+   "answer": 1,
+   "why": "Atama ve ortalama güncelleme adımlarının ikisi de WCSS'yi monoton olarak azaltır veya sabit tutar.",
+   "ref": "Alıştırma · AIE 205 Ch. 6 slaytları"
+  },
+  {
+   "id": "aie205-p12",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "clustering"
+   ],
+   "lang": "tr",
+   "stem": "Bir nokta için Silhouette skoru s(i) ≈ -0.4 çıkarsa bu ne anlama gelir?",
+   "options": [
+    "Nokta kendi kümesine çok iyi yerleşmiştir",
+    "Nokta komşu kümeye kendi kümesinden daha yakındır (muhtemelen yanlış kümeye atanmış)",
+    "Küme sayısı 1'dir",
+    "Veri setinde gürültü yoktur"
+   ],
+   "answer": 1,
+   "why": "s(i) = (b(i) - a(i)) / max(a(i), b(i)) negatifse a(i) > b(i), yani nokta komşu kümeye daha yakındır.",
+   "ref": "Alıştırma · AIE 205 Ch. 6 slaytları"
+  }
+ ]
+}

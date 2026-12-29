@@ -1,0 +1,114 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Hafta 5 · Ch. 5 · <a href="https://github.com/AkdenizOS/AIE-205-Fundamentals-of-Data-Science/blob/main/resources/2026-2027-fall/AIE205-2026-2027-Ch05-Association-Rules.pdf" target="_blank" rel="noopener noreferrer">Hoca slaytı (PDF) ↗</a></span>
+  </div>
+  <h1>Association Rule Mining ve Apriori</h1>
+  <p class="lead">Sepet analizi, support, confidence tuzağı, lift/leverage/conviction, Apriori budama özelliği ve adım adım canlı izleme.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="basket" data-min="5">
+  <h2>Küçük bir market sepeti: 5 işlem, 4 ürün</h2>
+  <p>5 müşterinin kasadan geçen sepetlerine bakalım:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>TID</th><th>Sepet</th></tr></thead>
+    <tbody>
+      <tr><td>T1</td><td>{Ekmek, Süt}</td></tr>
+      <tr><td>T2</td><td>{Ekmek, Bebek Bezi, Bira, Yumurta}</td></tr>
+      <tr><td>T3</td><td>{Süt, Bebek Bezi, Bira, Kola}</td></tr>
+      <tr><td>T4</td><td>{Ekmek, Süt, Bebek Bezi, Bira}</td></tr>
+      <tr><td>T5</td><td>{Ekmek, Süt, Bebek Bezi, Kola}</td></tr>
+    </tbody>
+  </table></div>
+  <p>Bir birliktelik kuralı (association rule) $X \Rightarrow Y$ biçimindedir ve $X \cap Y = \emptyset$ şartını sağlar. Nedensellik iddiası değildir; birlikte görülme örüntüsüdür.</p>
+</section>
+
+<section class="lsec" id="metrics" data-min="6">
+  <h2>Support, Confidence ve Lift — Confidence tek başına neden yanıltır?</h2>
+  <div class="box box--rule"><span class="box__label">Kural · Temel Metrikler</span>
+    $$	ext{support}(X) = rac{|\{t \in T : X \subseteq t\}|}{|T|}, \qquad 	ext{confidence}(X \Rightarrow Y) = rac{	ext{support}(X \cup Y)}{	ext{support}(X)}$$
+    $$	ext{lift}(X \Rightarrow Y) = rac{	ext{support}(X \cup Y)}{	ext{support}(X)\cdot 	ext{support}(Y)} = rac{	ext{confidence}(X \Rightarrow Y)}{	ext{support}(Y)}$$
+  </div>
+  <div class="box box--trap"><span class="box__label">Tuzak · Yüksek Confidence ama Lift &lt; 1</span>
+    <p>1000 müşterinin 900'ü <strong>Su</strong> alıyor ($	ext{support}(	ext{Su}) = 0.90$). 100 kişi <strong>Kahve</strong> alıyor ve bunların 80'i Su da alıyor. $	ext{confidence}(	ext{Kahve} \Rightarrow 	ext{Su}) = 0.80$ — yüksek görünüyor! Ama $	ext{lift} = 0.80 / 0.90 = 0.89 &lt; 1$: Kahve alanlar aslında genel ortalamadan <em>daha az</em> Su alıyor!</p>
+  </div>
+  <p><strong>Yorum:</strong> $	ext{lift} = 1$ bağımsızlık, $	ext{lift} &gt; 1$ pozitif birliktelik (sürpriz), $	ext{lift} &lt; 1$ negatif birliktelik demektir. Benzer amaçla $	ext{leverage}(X\Rightarrow Y) = 	ext{supp}(X\cup Y) - 	ext{supp}(X)	ext{supp}(Y)$ ve yönlü ölçüt olarak $	ext{conviction}(X\Rightarrow Y) = rac{1-	ext{supp}(Y)}{1-	ext{conf}(X\Rightarrow Y)}$ kullanılır.</p>
+  <div class="quiz" id="aie205-w5-q1">
+    <p class="quiz__q">Yukarıdaki 5 sepetlik tabloda $\{	ext{Bebek Bezi}\} \Rightarrow \{	ext{Bira}\}$ kuralı için support, confidence ve lift değerleri kaçtır?</p>
+    <button class="quiz__opt" data-correct>support = 3/5 (0.60), confidence = 3/4 (0.75), lift = 0.75 / 0.60 = 1.25<span class="why">{Bez, Bira} 3 sepette (T2,T3,T4), {Bez} 4 sepette, {Bira} 3 sepette. Lift = 1.25 &gt; 1 pozitif ilişki gösterir.</span></button>
+    <button class="quiz__opt">support = 3/4, confidence = 3/5, lift = 0.80<span class="why">Support tüm 5 sepete bölünür (3/5), confidence ise öncül {Bez} sayısına bölünür (3/4).</span></button>
+    <button class="quiz__opt">support = 3/5, confidence = 3/5, lift = 1.00<span class="why">Confidence paydasında toplam sepet sayısı değil, {Bebek Bezi} içeren 4 sepet bulunur.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="apriori-trace" data-min="7">
+  <h2>Apriori özelliği ve adım adım izleme</h2>
+  <p>$m$ farklı ürün varsa $2^m - 1$ olası itemset vardır ($m=100$ için $10^{30}$!). Hepsini sayamayız. Çözüm <strong>Apriori (anti-monotonicity) özelliği</strong>dir:</p>
+  <div class="box box--rule"><span class="box__label">Kural · Apriori Özelliği</span>
+    <p>Bir küme sık (frequent) ise, onun <strong>tüm alt kümeleri de</strong> sık olmak zorundadır. Tersinden: bir alt küme <code>min_support</code> eşiğinin altında kalırsa, onu içeren <strong>hiçbir üst küme</strong> üretilmez ve sayılmaz!</p>
+  </div>
+  <div id="apriori-stepper"></div>
+  <div class="quiz" id="aie205-w5-q2">
+    <p class="quiz__q"><code>min_support = 0.60</code> (5 sepette en az 3) iken <code>{Kola}</code> yalnızca 2 sepette geçti ve elendi. Apriori bir sonraki turda <code>{Süt, Kola}</code> adayını üretir mi?</p>
+    <button class="quiz__opt">Evet, Süt çok sık olduğu için birlikte 3'ü geçebilirler.<span class="why">İki kümenin kesişimi tek başına Kola'dan daha sık olamaz: supp({Süt, Kola}) ≤ supp({Kola}) = 2/5.</span></button>
+    <button class="quiz__opt" data-correct>Hayır, Apriori özelliği gereği {Kola} sık olmadığı için onu içeren hiçbir üst küme aday yapılmaz.<span class="why">Anti-monotonluk sayesinde tüm {Kola, ...} dalı sayılmadan budanır.</span></button>
+  </div>
+</section>
+
+</article>
+<script>
+(function(){
+  const tx = [
+    ["Ekmek","Süt"],
+    ["Ekmek","Bez","Bira","Yumurta"],
+    ["Süt","Bez","Bira","Kola"],
+    ["Ekmek","Süt","Bez","Bira"],
+    ["Ekmek","Süt","Bez","Kola"]
+  ];
+  const minSup = 3;
+  const count = (set) => tx.filter(t => set.every(x => t.includes(x))).length;
+  const items = ["Ekmek","Süt","Bez","Bira","Kola","Yumurta"];
+  const c1 = items.map(x => ({ s:[x], c: count([x]) }));
+  const l1 = c1.filter(x => x.c >= minSup);
+  const c2 = [];
+  for (let i=0;i<l1.length;i++) for (let j=i+1;j<l1.length;j++) {
+    const s = [l1[i].s[0], l1[j].s[0]];
+    c2.push({ s, c: count(s) });
+  }
+  const l2 = c2.filter(x => x.c >= minSup);
+  const c3 = [];
+  const l2keys = new Set(l2.map(x => x.s.join("|")));
+  for (let i=0;i<l2.length;i++) for (let j=i+1;j<l2.length;j++) {
+    const u = Array.from(new Set([...l2[i].s, ...l2[j].s])).sort();
+    if (u.length !== 3) continue;
+    const key = u.join("|");
+    if (c3.some(x => x.s.join("|") === key)) continue;
+    const subsOk = [[u[0],u[1]],[u[0],u[2]],[u[1],u[2]]].every(sub => l2keys.has(sub.sort().join("|")) || l2.some(z => z.s.length===2 && sub.every(v=>z.s.includes(v))));
+    c3.push({ s: u, c: subsOk ? count(u) : -1, pruned: !subsOk });
+  }
+  const frames = [
+    { rows: c1, caption: "<strong>Tur 1 (C₁):</strong> Tekli ürünlerin tümü sayılır (<code>min_support = 3/5</code>). Kola (2) ve Yumurta (1) elenir." },
+    { rows: l1, caption: "<strong>L₁ (Sık 1'liler):</strong> Yalnızca 4 ürün kaldı: Ekmek, Süt, Bez, Bira. Kola ve Yumurta içeren hiçbir ikili üretilmeyecek!" },
+    { rows: c2, caption: "<strong>Tur 2 (C₂):</strong> L₁'den $\binom{4}{2}=6$ ikili aday üretilir ve sayılır. {Ekmek, Bira} (2) ve {Süt, Bira} (2) eşik altında kalır." },
+    { rows: l2, caption: "<strong>L₂ (Sık 2'liler):</strong> 4 sık ikili kaldı: {Ekmek,Süt}, {Ekmek,Bez}, {Süt,Bez}, {Bez,Bira}." },
+    { rows: c3, caption: "<strong>Tur 3 (C₃) ve Budama:</strong> {Ekmek, Süt, Bez} tüm ikili alt kümeleri L₂'de olduğu için sayılır (2/5 &lt; 3 → elenir). {Bez, Bira, Ekmek} ise {Ekmek,Bira}∉L₂ olduğu için <em>sayılmadan budanır</em>!" }
+  ];
+  const el = document.getElementById("apriori-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "Apriori adım adım (min_support = 3/5)",
+      frames,
+      render(f, idx, stage) {
+        const rows = f.rows.map(r => {
+          const ok = !r.pruned && r.c >= minSup;
+          const badge = r.pruned ? "Budandı (alt küme sık değil)" : (ok ? `✓ ${r.c}/5` : `✗ ${r.c}/5`);
+          return `<tr style="${ok ? 'background:var(--ok-bg)' : 'opacity:.7'}"><td><code>{${r.s.join(", ")}}</code></td><td>${badge}</td></tr>`;
+        }).join("");
+        stage.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Itemset</th><th>Destek / Durum</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      }
+    });
+  }
+})();
+</script>

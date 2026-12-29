@@ -1,0 +1,104 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Hafta 6 · Ch. 6 · <a href="https://github.com/AkdenizOS/AIE-205-Fundamentals-of-Data-Science/blob/main/resources/2026-2027-fall/AIE205-2026-2027-Ch06-Clustering-1.pdf" target="_blank" rel="noopener noreferrer">Hoca slaytı (PDF) ↗</a></span>
+  </div>
+  <h1>Kümeleme (Clustering): k-means, EM, DBSCAN, Hiyerarşik</h1>
+  <p class="lead">Etiketsiz veriden grup keşfi: uzaklık ölçütleri, k-means adım adım simülasyonu, DBSCAN yoğunluk fikri, hiyerarşik ağaçlar ve silhouette.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="distance" data-min="5">
+  <h2>Benzerliği nasıl ölçersin?</h2>
+  <p>Kümeleme (unsupervised learning) etiket olmadan birbirine yakın nesneleri aynı gruba koyar. "Yakınlık" seçtiğin uzaklık ölçütüne göre değişir:</p>
+  <div class="box box--rule"><span class="box__label">Kural · Üç Temel Uzaklık</span>
+    <ul>
+      <li><strong>Öklid ($L_2$):</strong> $d(x,y) = \sqrt{\sum_i (x_i - y_i)^2}$ — sürekli, ölçeklenmiş özellikler.</li>
+      <li><strong>Manhattan ($L_1$):</strong> $d(x,y) = \sum_i |x_i - y_i|$ — yüksek boyutta ve uç değerlere karşı daha dayanıklı.</li>
+      <li><strong>Cosine uzaklığı:</strong> $1 - rac{x\cdot y}{\|x\|\|y\|}$ — uzunluk değil <em>yön</em> önemliyse (metin / embedding).</li>
+    </ul>
+  </div>
+  <div class="box box--trap"><span class="box__label">Tuzak · Ölçekleme olmadan Öklid</span>
+    <p>Yaş $[20, 60]$ ve yıllık gelir $[200000, 900000]$ aynı vektörde ölçeklenmeden Öklid'e girerse uzaklığı %99.99 oranında gelir belirler; yaş fiilen yok sayılır.</p>
+  </div>
+</section>
+
+<section class="lsec" id="kmeans" data-min="7">
+  <h2>Centroid tabanlı kümeleme: k-means adım adım</h2>
+  <p>$k$-means, noktaları $k$ kümeye ayırıp küme içi kareler toplamını (WCSS / SSE) küçültmeye çalışır:
+  $$\min \sum_{j=1}^{k} \sum_{x \in C_j} \|x - \mu_j\|_2^2$$</p>
+  <p>İki adımı yakınsayana kadar tekrarlar: <strong>(1) Ata</strong> — her noktayı en yakın merkeze ($\mu_j$) ver; <strong>(2) Güncelle</strong> — her kümenin yeni merkezini noktalarının ortalaması yap.</p>
+  <div id="kmeans-stepper"></div>
+  <div class="quiz" id="aie205-w6-q1">
+    <p class="quiz__q">İç içe geçmiş iki halka (concentric circles) şeklindeki bir veri setinde $k$-means ($k=2$) neden başarısız olur?</p>
+    <button class="quiz__opt">Çünkü $k=2$ çok küçük bir sayıdır.<span class="why">Küme sayısı zaten 2; sorun küme sayısı değil geometri.</span></button>
+    <button class="quiz__opt" data-correct>Çünkü $k$-means küresel (convex / Voronoi) sınırlar çizer; iç içe halkalar doğrusal olarak ayrılamaz.<span class="why">İki halkanın ağırlık merkezleri aynı noktaya düşer; yoğunluk tabanlı DBSCAN bu şekli kolayca ayırır.</span></button>
+    <button class="quiz__opt">Çünkü $k$-means yalnızca kategorik veride çalışır.<span class="why">Tam tersi, $k$-means sayısal Öklid uzayında çalışır.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="compare" data-min="6">
+  <h2>EM/GMM, DBSCAN ve Hiyerarşik Kümeleme karşılaştırması</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Aile / Algoritma</th><th>Küme şekli</th><th>$k$ önceden şart mı?</th><th>Gürültü (outlier)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>k-means</strong> (Centroid)</td><td>Küresel, eşit çaplı</td><td>Evet ($k$)</td><td>Hassas (merkezi çeker)</td></tr>
+      <tr><td><strong>EM / GMM</strong> (Dağılım)</td><td>Elipsoidal, yumuşak olasılıksal atama</td><td>Evet ($k$)</td><td>Orta</td></tr>
+      <tr><td><strong>DBSCAN</strong> (Yoğunluk)</td><td>Keyfi (hilal, halka vb.)</td><td>Hayır ($arepsilon$, <code>minPts</code>)</td><td>Gürültüyü doğrudan <code>noise</code> diye ayırır</td></tr>
+      <tr><td><strong>Hierarchical</strong> (Bağlantı)</td><td>Linkage'a bağlı (single/complete/Ward)</td><td>Hayır (dendrogram istenen yerden kesilir)</td><td>Linkage'a bağlı</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Doğrulama:</strong> Etiket yoksa <strong>Silhouette skoru</strong> $s(i) = rac{b(i) - a(i)}{\max(a(i), b(i))} \in [-1, 1]$ kullanılır ($a(i)$ kendi kümesine ortalama uzaklık, $b(i)$ en yakın komşu kümeye ortalama uzaklık; $1$'e yakın olması iyi ayrımı gösterir).</p>
+  <div class="quiz" id="aie205-w6-q2">
+    <p class="quiz__q">Gürültülü GPS koordinatlarından düzensiz şekilli yoğun şehir bölgelerini kümelemek ve aykırı noktaları dışarıda bırakmak istiyorsun. İlk tercihin hangisi olmalı?</p>
+    <button class="quiz__opt">k-means<span class="why">k-means her aykırı noktayı zorla bir kümeye atar ve küresel şekil varsayar.</span></button>
+    <button class="quiz__opt" data-correct>DBSCAN<span class="why">Yoğunluk tabanlıdır; keyfi şekilleri yakalar, küme sayısını önceden istemez ve seyrek noktaları gürültü olarak işaretler.</span></button>
+    <button class="quiz__opt">Doğrusal regresyon<span class="why">Doğrusal regresyon denetimli (supervised) sürekli tahmin yöntemidir, kümeleme değildir.</span></button>
+  </div>
+</section>
+
+</article>
+<script>
+(function(){
+  const pts = [
+    {id:"A",x:1,y:1},{id:"B",x:2,y:1},{id:"C",x:1.5,y:2},
+    {id:"D",x:8,y:7},{id:"E",x:9,y:8},{id:"F",x:8.5,y:6.5}
+  ];
+  let c = [{x:1,y:2},{x:2,y:1}]; // purposely close start to show movement!
+  const frames = [];
+  const d2 = (p, q) => (p.x-q.x)**2 + (p.y-q.y)**2;
+  frames.push({ c: c.map(v=>({...v})), a: pts.map(()=>-1), caption: "<strong>Başlangıç:</strong> 6 nokta (A–F) ve iki başlangıç merkezi $\mu_1=(1, 2)$, $\mu_2=(2, 1)$." });
+  for (let iter = 1; iter <= 3; iter++) {
+    const a = pts.map(p => d2(p, c[0]) <= d2(p, c[1]) ? 0 : 1);
+    const sse = pts.reduce((acc, p, i) => acc + d2(p, c[a[i]]), 0);
+    frames.push({ c: c.map(v=>({...v})), a: [...a], caption: `<strong>İterasyon ${iter} · Ata:</strong> Her nokta en yakın merkeze atanır. WCSS $= ${sse.toFixed(2)}$.` });
+    const nextC = [0,1].map(k => {
+      const g = pts.filter((_, i) => a[i] === k);
+      return g.length ? { x: g.reduce((s,p)=>s+p.x,0)/g.length, y: g.reduce((s,p)=>s+p.y,0)/g.length } : c[k];
+    });
+    const moved = nextC.some((nc, k) => Math.abs(nc.x - c[k].x) > 1e-4 || Math.abs(nc.y - c[k].y) > 1e-4);
+    c = nextC;
+    const sse2 = pts.reduce((acc, p, i) => acc + d2(p, c[a[i]]), 0);
+    frames.push({ c: c.map(v=>({...v})), a: [...a], caption: `<strong>İterasyon ${iter} · Güncelle:</strong> $\mu_1=(${c[0].x.toFixed(2)}, ${c[0].y.toFixed(2)})$, $\mu_2=(${c[1].x.toFixed(2)}, ${c[1].y.toFixed(2)})$, WCSS $= ${sse2.toFixed(2)}$${moved ? "." : " — merkezler sabitlendi, <strong>yakınsadı!</strong>"}` });
+    if (!moved) break;
+  }
+  const el = document.getElementById("kmeans-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "k-means (k = 2) canlı adım izleme",
+      frames,
+      render(f, idx, stage) {
+        const sx = x => 30 + x * 32, sy = y => 230 - y * 22;
+        const cols = ["var(--blue-600)", "var(--accent)"];
+        const circles = pts.map((p, i) => {
+          const fill = f.a[i] === -1 ? "var(--fg-muted)" : cols[f.a[i]];
+          return `<circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="7" fill="${fill}"/><text x="${sx(p.x)+10}" y="${sy(p.y)+4}" font-size="12" fill="var(--fg)">${p.id}</text>`;
+        }).join("");
+        const cents = f.c.map((m, k) => `<g transform="translate(${sx(m.x)},${sy(m.y)})"><path d="M-7,-7 L7,7 M7,-7 L-7,7" stroke="${cols[k]}" stroke-width="3"/><text x="10" y="-8" font-size="11" font-weight="700" fill="${cols[k]}">μ${k+1}</text></g>`).join("");
+        stage.innerHTML = `<svg viewBox="0 0 360 250" width="360" height="250" style="max-width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:var(--paper)" role="img" aria-label="k-means adım grafiği">${circles}${cents}</svg>`;
+      }
+    });
+  }
+})();
+</script>

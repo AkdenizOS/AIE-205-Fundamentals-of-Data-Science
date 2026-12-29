@@ -1,0 +1,62 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Hafta 2 · Ch. 2 · <a href="https://github.com/AkdenizOS/AIE-205-Fundamentals-of-Data-Science/blob/main/resources/2026-2027-fall/AIE205-2026-2027-Ch02-Lifecycle.pdf" target="_blank" rel="noopener noreferrer">Hoca slaytı (PDF) ↗</a></span>
+  </div>
+  <h1>Veri bilimi proje süreci (Lifecycle)</h1>
+  <p class="lead">Neden tek başına algoritma yetmez? Altı aşamalı genel süreç modeli, CRISP-DM, roller, 4 temel çıktı ve model/veri kartları.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="neden-surec" data-min="4">
+  <h2>Üç ayak: Teknik, İnsan, Süreç</h2>
+  <p>Bir veri bilimi projesinin başarısını belirleyen üç unsurdan yalnızca biri tekniktir: <strong>Teknikler</strong> (araçlar/algoritmalar), <strong>İnsanlar</strong> (beceri ve iletişim) ve <strong>Süreç (Process)</strong> (ekibi aynı hedefe hizalayan yol haritası).</p>
+  <div class="box box--intuition"><span class="box__label">Sezgi</span>
+    <p>Harika bir model yazıp yanlış iş sorusunu çözmek, sıfırdan başarısız olmaktan daha pahalıdır çünkü haftalar harcandıktan sonra fark edilir.</p>
+  </div>
+</section>
+
+<section class="lsec" id="six-phases" data-min="6">
+  <h2>Altı aşamalı genel süreç modeli (ve CRISP-DM)</h2>
+  <p>Herbold ve CRISP-DM çizgisindeki standart yaşam döngüsü doğrusal değil, <strong>döngüsel (iterative)</strong> bir 6 aşamadan oluşur:</p>
+  <ol>
+    <li><strong>Business Understanding (İş anlayışı):</strong> İş problemi nedir, başarı hangi metrikle ölçülecek?</li>
+    <li><strong>Data Understanding (Veri anlayışı):</strong> Elde hangi veri var, eksikler/hatalar neler?</li>
+    <li><strong>Data Preparation (Veri hazırlama):</strong> Temizleme, birleştirme, özellik mühendisliği — genelde projenin en çok zaman alan kısmı.</li>
+    <li><strong>Modeling (Modelleme):</strong> Uygun algoritma ailelerini deneme ve ayarlama.</li>
+    <li><strong>Evaluation (Değerlendirme):</strong> Model teknik olarak değil, <em>iş hedefi</em> açısından yeterli mi? Gerekirse 1. veya 3. aşamaya geri dönülür.</li>
+    <li><strong>Deployment (Canlıya alma &amp; izleme):</strong> Üretime entegrasyon, drift takibi ve MLOps bakımı.</li>
+  </ol>
+  <div class="box box--trap"><span class="box__label">Tuzak</span>
+    <p>Süreci şelale (waterfall) gibi 1→6 tek geçiş sanmak hatadır. Veri keşfinde (Aşama 2) beklenen kolonun olmadığı görülürse Aşama 1'e; değerlendirmede (Aşama 5) hata maliyeti yüksek çıkarsa Aşama 3–4'e geri dönülür.</p>
+  </div>
+  <div class="quiz" id="aie205-w2-q1">
+    <p class="quiz__q">Değerlendirme (Evaluation) aşamasında modelin F1 skoru yüksek çıktı ama yanlış pozitiflerin iş maliyeti kabul edilemez düzeyde. Doğru adım nedir?</p>
+    <button class="quiz__opt">F1 yüksek olduğu için hemen Deployment'a geçmek<span class="why">Teknik metrik iş hedefini karşılamıyorsa canlıya almak zarar üretir.</span></button>
+    <button class="quiz__opt" data-correct>İş anlayışı / veri hazırlama / modelleme aşamalarına geri dönüp eşik veya hedef metriği güncellemek<span class="why">CRISP-DM döngüseldir; değerlendirme aşaması iş başarısını doğrulayan kapıdır.</span></button>
+    <button class="quiz__opt">Test setini eğitime katıp skoru yükseltmek<span class="why">Test setini eğitime katmak veri sızıntısıdır ve değerlendirmeyi geçersiz kılar.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="roles" data-min="5">
+  <h2>Odadaki roller ve 4 temel çıktı</h2>
+  <p>Büyük projelerde her işi tek kişi yapmaz: <strong>Project Sponsor</strong> (bütçe ve iş hedefi), <strong>Domain Expert</strong> (alan kuralları), <strong>Data Engineer</strong> (veri hattı ve depolama), <strong>Data Scientist</strong> (analiz ve modelleme) ve <strong>ML/Software Engineer</strong> (üretim ve MLOps).</p>
+  <div class="box box--rule"><span class="box__label">Kural · 4 Temel Çıktı (Deliverables)</span>
+    <ul>
+      <li><strong>Sponsor sunumu:</strong> İş dilinde karar özeti ve etki tahmini.</li>
+      <li><strong>Teknik rapor:</strong> Yöntem, varsayımlar, deney sonuçları ve sınırlar.</li>
+      <li><strong>Üretim kodu:</strong> Tekrarlanabilir, test edilmiş veri + model hattı.</li>
+      <li><strong>Dokümantasyon &amp; veri/model kartları:</strong> <em>Datasheet for Datasets</em> (veri kaynağı, eksikler, yanlılıklar) ve <em>Model Card</em> (modelin amaçlanan kullanımı, kısıtları, alt-grup performansı).</li>
+    </ul>
+  </div>
+  <div class="quiz" id="aie205-w2-q2">
+    <p class="quiz__q">Bir modelin hangi alt gruplarda zayıf performans verdiğini ve hangi senaryolarda kullanılmaması gerektiğini belgeleyen standart çıktı hangisidir?</p>
+    <button class="quiz__opt">SQL şeması<span class="why">SQL şeması yalnızca tablo kolonlarını tanımlar, model sınırlarını anlatmaz.</span></button>
+    <button class="quiz__opt" data-correct>Model Card<span class="why">Model Card; amaçlanan kullanım alanlarını, değerlendirme metriklerini, alt-grup performansını ve etik/teknik kısıtları belgeler.</span></button>
+    <button class="quiz__opt">Cron zamanlayıcısı<span class="why">Cron yalnızca çalışma zamanını planlar.</span></button>
+  </div>
+</section>
+
+</article>
+

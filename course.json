@@ -1,0 +1,141 @@
+{
+ "$schema": "https://raw.githubusercontent.com/AkdenizOS/.github/main/schemas/course.schema.json",
+ "version": 2,
+ "code": "AIE 205",
+ "slug": "aie-205",
+ "repo": "AIE-205-Fundamentals-of-Data-Science",
+ "title": "Fundamentals of Data Science",
+ "program": "aie",
+ "year": 2,
+ "lead": "Big Data, proje yaşam döngüsü, veri keşfi, analiz temelleri, Apriori birliktelik kuralları ve kümeleme (k-means, DBSCAN).",
+ "start": {
+  "title": "İlk dersten başla",
+  "page": "?konu=big-data-and-data-science"
+ },
+ "questions": "exams/questions.json",
+ "parts": [
+  {
+   "id": "temeller-ve-surec",
+   "title": "Temeller ve süreç",
+   "note": "Big Data 3V, veri yapıları, CRISP-DM ve proje çıktıları",
+   "exam": "vize",
+   "items": [
+    {
+     "kind": "lesson",
+     "slug": "big-data-and-data-science",
+     "file": "lessons/big-data-and-data-science.html",
+     "title": "Big Data ve Data Science nedir?",
+     "lecture": "W1 · Ch. 1",
+     "min": 23,
+     "desc": "3V modeli, 4 veri yapısı türü, BI vs. Data Science ve yetkinlik üçgeni."
+    },
+    {
+     "kind": "lesson",
+     "slug": "data-science-process",
+     "file": "lessons/data-science-process.html",
+     "title": "Veri bilimi proje süreci (Lifecycle)",
+     "lecture": "W2 · Ch. 2",
+     "min": 15,
+     "desc": "Altı aşamalı döngü, CRISP-DM, roller, 4 çıktı, Datasheet ve Model Card."
+    }
+   ]
+  },
+  {
+   "id": "kesif-ve-analiz",
+   "title": "Veri keşfi ve analiz temelleri",
+   "note": "Özet istatistikler, görselleştirme, No Free Lunch, ölçekler ve data leakage",
+   "exam": "vize",
+   "items": [
+    {
+     "kind": "lesson",
+     "slug": "data-exploration",
+     "file": "lessons/data-exploration.html",
+     "title": "Veri keşfi (Data Exploration & EDA)",
+     "lecture": "W3 · Ch. 3",
+     "min": 11,
+     "desc": "Mean vs. Median, IQR, Anscombe's Quartet, grafik seçimi ve görsel tuzaklar."
+    },
+    {
+     "kind": "lesson",
+     "slug": "overview-of-data-analysis",
+     "file": "lessons/overview-of-data-analysis.html",
+     "title": "Veri analizine genel bakış",
+     "lecture": "W4 · Ch. 4",
+     "min": 15,
+     "desc": "No Free Lunch, 6 analiz ailesi, ölçüm ölçekleri, overfitting ve data leakage."
+    }
+   ]
+  },
+  {
+   "id": "oruntu-ve-kumeleme",
+   "title": "Birliktelik kuralları ve kümeleme",
+   "note": "Apriori adım adım izleme, k-means simülasyonu, EM, DBSCAN ve silhouette",
+   "exam": "vize",
+   "items": [
+    {
+     "kind": "lesson",
+     "slug": "association-rule-mining",
+     "file": "lessons/association-rule-mining.html",
+     "title": "Association Rule Mining ve Apriori",
+     "lecture": "W5 · Ch. 5",
+     "min": 18,
+     "desc": "Support, confidence tuzağı, lift/leverage/conviction ve canlı Apriori budama adımları."
+    },
+    {
+     "kind": "lesson",
+     "slug": "clustering",
+     "file": "lessons/clustering.html",
+     "title": "Kümeleme: k-means, EM, DBSCAN, Hiyerarşik",
+     "lecture": "W6 · Ch. 6",
+     "min": 18,
+     "desc": "Uzaklık ölçütleri, canlı k-means iterasyonları, DBSCAN ve silhouette doğrulaması."
+    }
+   ]
+  },
+  {
+   "id": "soru-bankasi",
+   "title": "Alıştırma soruları",
+   "note": "Hafta 1–6 kavram kontrol soru bankası",
+   "items": [
+    {
+     "kind": "questions",
+     "title": "Tüm alıştırma soruları",
+     "hash": "alistirma",
+     "count": 12
+    }
+   ]
+  }
+ ],
+ "resources": [
+  {
+   "group": "Fall 2026–2027 Slaytları",
+   "title": "Ch. 1 — Introduction",
+   "file": "resources/2026-2027-fall/AIE205-2026-2027-Ch01-Introduction.pdf"
+  },
+  {
+   "group": "Fall 2026–2027 Slaytları",
+   "title": "Ch. 2 — Lifecycle",
+   "file": "resources/2026-2027-fall/AIE205-2026-2027-Ch02-Lifecycle.pdf"
+  },
+  {
+   "group": "Fall 2026–2027 Slaytları",
+   "title": "Ch. 3 — Data Exploration",
+   "file": "resources/2026-2027-fall/AIE205-2026-2027-Ch03-Data-Exploration.pdf"
+  },
+  {
+   "group": "Fall 2026–2027 Slaytları",
+   "title": "Ch. 4 — Overview of Data Analysis",
+   "file": "resources/2026-2027-fall/AIE205-2026-2027-Ch04-Data-Analysis-Overview-1.pdf"
+  },
+  {
+   "group": "Fall 2026–2027 Slaytları",
+   "title": "Ch. 5 — Association Rules",
+   "file": "resources/2026-2027-fall/AIE205-2026-2027-Ch05-Association-Rules.pdf"
+  },
+  {
+   "group": "Fall 2026–2027 Slaytları",
+   "title": "Ch. 6 — Clustering",
+   "file": "resources/2026-2027-fall/AIE205-2026-2027-Ch06-Clustering-1.pdf"
+  }
+ ]
+}
